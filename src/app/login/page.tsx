@@ -1,0 +1,127 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function LoginPage() {
+  return (
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(127,86,255,0.15),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(127,86,255,0.3),_transparent_60%)]"
+      />
+      <header className="flex items-center justify-between px-6 py-5 md:px-10">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F56FF] shadow-lg shadow-[#7F56FF]/40">
+            <Image
+              alt="Zeil logo"
+              className="rounded-lg"
+              height={36}
+              src="/zeil-logo.svg"
+              width={36}
+            />
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">
+              Zeil Hackathon
+            </p>
+            <p className="text-lg font-semibold">Match Talent. Build Teams.</p>
+          </div>
+        </div>
+        <ThemeToggle />
+      </header>
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-6 pb-16 md:flex-row md:items-center md:gap-16 md:px-10">
+        <section className="flex flex-1 flex-col items-center text-center md:items-start md:text-left">
+          <span className="inline-flex items-center rounded-full bg-[#7F56FF0D] px-3 py-1 text-xs font-semibold text-[#7F56FF] ring-1 ring-[#7F56FF]/20">
+            Login
+          </span>
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Return to the Zeil hiring workspace
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+            Review candidate pipelines, refine role briefs, and sync feedback with
+            hiring partners. We are building this recruitment experience live during
+            the Zeil Hackathon, so every insight you log shapes the next sprint.
+          </p>
+          <ul className="mt-8 grid w-full gap-4 text-left sm:grid-cols-2">
+            <li className="flex items-start gap-3 rounded-xl border border-border/80 bg-card/70 p-4 backdrop-blur transition hover:border-[#7F56FF]/60 hover:shadow-[0_10px_35px_-20px_rgba(127,86,255,0.8)] dark:hover:border-[#A594FF]/60">
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-[#7F56FF]" />
+              <div>
+                <p className="font-medium">Shared hiring boards</p>
+                <p className="text-sm text-muted-foreground">
+                  Track candidate progress, interview notes, and job status in one collaborative view.
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3 rounded-xl border border-border/80 bg-card/70 p-4 backdrop-blur transition hover:border-[#7F56FF]/60 hover:shadow-[0_10px_35px_-20px_rgba(127,86,255,0.8)] dark:hover:border-[#A594FF]/60">
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-[#7F56FF]" />
+              <div>
+                <p className="font-medium">Candidate-first insights</p>
+                <p className="text-sm text-muted-foreground">
+                  Capture candidate expectations and recruiter feedback to level up each iteration.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <Card className="w-full max-w-md border-[#7F56FF]/20 shadow-[0_20px_50px_-25px_rgba(127,86,255,0.65)] dark:bg-[#0F0A1F]">
+          <CardHeader className="space-y-3">
+            <CardTitle className="text-2xl font-semibold">
+              Welcome back
+            </CardTitle>
+            <CardDescription>
+              Sign in with your email to keep building our Zeil recruitment platform
+              alongside candidates and hiring managers.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-5">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  placeholder="you@example.com"
+                  required
+                  type="email"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  placeholder="Enter your password"
+                  required
+                  type="password"
+                />
+              </div>
+              <Button
+                className="w-full bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]"
+                type="submit"
+              >
+                Sign in
+              </Button>
+            </form>
+            <p className="mt-6 text-sm text-muted-foreground">
+              New to this Zeil Hackathon build?{" "}
+              <Link
+                className="font-medium text-[#7F56FF] hover:text-[#6C49E4]"
+                href="/register"
+              >
+                Create an account
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </main>
+      <footer className="px-6 pb-8 text-sm text-muted-foreground md:px-10">
+        Built live at the Zeil Hackathon to empower candidates and recruiters to connect faster.
+      </footer>
+    </div>
+  );
+}
