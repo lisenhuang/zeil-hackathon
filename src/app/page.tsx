@@ -1,24 +1,155 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { CandidateOverview } from "@/components/dashboard/candidate-overview";
+import { RecruiterOverview } from "@/components/dashboard/recruiter-overview";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+type UserRole = "candidate" | "recruiter";
+
+type StoredUser = {
+  id: string;
+  name: string;
+  role: UserRole;
+  email?: string;
+};
+
+const STORAGE_KEY = "zeil_user";
 
 export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
-      <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">
-        Welcome to
-      </p>
-      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-        Zeil Hackathon
-      </h1>
-      <p className="max-w-lg text-balance text-muted-foreground">
-        Build, iterate, and ship ideas quickly with a TypeScript powered Next.js
-        stack enhanced by shadcn/ui components.
-      </p>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button size="lg">Explore Components</Button>
-        <Button size="lg" variant="secondary">
-          Start Building
-        </Button>
+  const router = useRouter();
+  const [user, setUser] = useState<StoredUser | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const loadUser = () => {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+
+      if (!raw) {
+        router.replace("/login");
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw) as StoredUser;
+        if (
+          parsed?.id &&
+          parsed?.name &&
+          (parsed.role === "candidate" || parsed.role === "recruiter")
+        ) {
+          setUser(parsed);
+          setReady(true);
+        } else {
+          router.replace("/login");
+        }
+      } catch {
+        router.replace("/login");
+      }
+    };
+
+    loadUser();
+  }, [router]);
+
+  const handleRoleSwitch = (nextRole: UserRole) => {
+    setUser((current) => {
+      if (!current || current.role === nextRole) {
+        return current;
+      }
+      const updated = { ...current, role: nextRole };
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      return updated;
+    });
+  };
+
+  const isRecruiter = useMemo(() => user?.role === "recruiter", [user]);
+
+  if (!ready || !user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background text-muted-foreground">
+        Loading workspace...
       </div>
-    </main>
+    );
+  }
+
+  return (
+    <div className="relative flex min-h-screen flex-col bg-background">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(127,86,255,0.16),_transparent_65%)] dark:bg-[radial-gradient(circle_at_top,_rgba(127,86,255,0.3),_transparent_65%)]"
+      />
+
+      <header className="flex items-center justify-between px-6 py-6 md:px-12">
+        <div>
+          <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Zeil Platform</p>
+          <h1 className="mt-1 text-2xl font-semibold">
+            {isRecruiter ? "Recruiter command center" : "Candidate growth hub"}
+          </h1>
+        </div>
+        <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <div className="rounded-full border border-[#7F56FF]/25 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-[0_12px_30px_-20px_rgba(127,86,255,0.9)]">
+              {user.name}
+            </div>
+            <ThemeToggle />
+          </div>
+          <div className="flex rounded-full border border-border/70 bg-card p-1 text-xs font-medium">
+            <Button
+              className={`rounded-full px-4 py-1 ${!isRecruiter ? "bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]" : "text-foreground hover:text-white hover:bg-[#7F56FF]/80"}`}
+              onClick={() => handleRoleSwitch("candidate")}
+              size="sm"
+              variant={isRecruiter ? "ghost" : "secondary"}
+            >
+              Candidate
+            </Button>
+            <Button
+              className={`rounded-full px-4 py-1 ${isRecruiter ? "bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]" : "text-foreground hover:text-white hover:bg-[#7F56FF]/80"}`}
+              onClick={() => handleRoleSwitch("recruiter")}
+              size="sm"
+              variant={isRecruiter ? "secondary" : "ghost"}
+            >
+              Recruiter
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-6 pb-16 md:px-12">
+        <section>
+          <Card className="border-[#7F56FF]/15 dark:bg-[#0F0A1F]">
+            <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle>
+                  {isRecruiter ? "Shape the hiring experience" : "Stand out to hiring teams"}
+                </CardTitle>
+                <CardDescription>
+                  {isRecruiter
+                    ? "Create clarity for candidates across transcripts, video introductions, and assessments."
+                    : "Complete your profile signals so Zeil recruiters can accelerate interview decisions."}
+                </CardDescription>
+              </div>
+              <Button className="bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]">
+                {isRecruiter ? "Post a new role" : "Update career profile"}
+              </Button>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-3 text-xs uppercase text-muted-foreground">
+              <span className="rounded-full border border-[#7F56FF]/30 px-3 py-1 text-xs font-semibold text-[#7F56FF]">
+                {isRecruiter ? "Recruiter" : "Candidate"} view
+              </span>
+              <span className="rounded-full border border-border/60 px-3 py-1">Zeil Hackathon build</span>
+            </CardContent>
+          </Card>
+        </section>
+
+        {isRecruiter ? <RecruiterOverview /> : <CandidateOverview />}
+      </main>
+
+      <footer className="px-6 pb-10 text-xs text-muted-foreground md:px-12">
+        This workspace is evolving during the Zeil Hackathon to streamline hiring decisions.
+      </footer>
+    </div>
   );
 }

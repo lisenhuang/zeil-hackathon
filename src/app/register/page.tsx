@@ -1,5 +1,9 @@
+"use client";
+
+import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -8,7 +12,39 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
+const STORAGE_KEY = "zeil_user";
+
 export default function RegisterPage() {
+  const router = useRouter();
+  const [role, setRole] = useState<"candidate" | "recruiter">("candidate");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "").trim();
+
+    if (!email || !password) {
+      return;
+    }
+
+    const name =
+      email.split("@")[0]?.replace(/[\W_]+/g, " ").trim() || "Zeil Talent Member";
+
+    const session = {
+      id: typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `${Date.now()}`,
+      name: name || "Zeil Talent Member",
+      role,
+      email,
+    };
+
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    router.replace("/");
+  };
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
       <div
@@ -80,16 +116,15 @@ export default function RegisterPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-5">
+            <form className="space-y-5" onSubmit={handleSubmit}>
               <fieldset className="space-y-3">
                 <legend className="text-sm font-medium text-foreground">
                   Choose your role
                 </legend>
                 <RadioGroup
                   className="gap-3"
-                  defaultValue="candidate"
-                  name="role"
-                  required
+                  onValueChange={(value) => setRole(value as "candidate" | "recruiter")}
+                  value={role}
                 >
                   <label
                     className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/80 bg-card/70 p-3 transition hover:border-[#7F56FF]/60 hover:shadow-[0_10px_35px_-22px_rgba(127,86,255,0.9)]"

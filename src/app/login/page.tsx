@@ -1,5 +1,9 @@
+"use client";
+
+import { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -7,7 +11,38 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+const STORAGE_KEY = "zeil_user";
+
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "").trim();
+
+    if (!email || !password) {
+      return;
+    }
+
+    const name =
+      email.split("@")[0]?.replace(/[\W_]+/g, " ").trim() || "Zeil Talent Member";
+    const session = {
+      id: typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `${Date.now()}`,
+      name: name || "Zeil Talent Member",
+      role: "candidate" as const,
+      email,
+    };
+
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    router.replace("/");
+  };
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
       <div
@@ -81,11 +116,12 @@ export default function LoginPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-5">
+            <form className="space-y-5" onSubmit={handleSubmit}>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
+                  name="email"
                   placeholder="you@example.com"
                   required
                   type="email"
@@ -95,6 +131,7 @@ export default function LoginPage() {
                 <Label htmlFor="password">Password</Label>
                 <Input
                   id="password"
+                  name="password"
                   placeholder="Enter your password"
                   required
                   type="password"

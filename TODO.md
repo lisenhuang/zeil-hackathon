@@ -1,6 +1,7 @@
 - [x] Login / register
 - [x] Quizzes pages (requires backend API)
 - [x] School checking page with yes / no button
-- [ ] Video recording page to introduce themselves
+- [x] Video recording page to introduce themselves
 - [ ] Recruiter page showing applicant list and requirement match percentage
 - [ ] Candidate page with job list
+- [ ] job application page, candidate upload cv and other information for this job, also they can go to the video recording page to submit video.
