@@ -89,9 +89,14 @@ export function CandidateOverview() {
               <li>Track recruiter feedback once interviews are scheduled.</li>
             </ul>
           </div>
-          <Button className="bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]">
-            Browse all roles
-          </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button className="bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]">
+              Browse all roles
+            </Button>
+            <Button asChild className="bg-[#1E293B] text-white hover:bg-[#111827] dark:bg-[#94A3B8] dark:text-slate-950 dark:hover:bg-[#E2E8F0]" variant="secondary">
+              <Link href="/critical-thinking-test">Launch critical thinking test</Link>
+            </Button>
+          </div>
         </CardContent>
       </Card>
       <Card className="border-border/70 dark:bg-[#0F0A1F]">

@@ -8,3 +8,4 @@
 - [x] mock button for login with Google, LinkedIn, GitHub
 - [x] back to home page for every subpage
 - [x] config.tx for backend api base url
+- [x] adding critical thinking hype link in the candidate page
