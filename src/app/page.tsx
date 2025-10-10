@@ -8,6 +8,14 @@ import { RecruiterOverview } from "@/components/dashboard/recruiter-overview";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type UserRole = "candidate" | "recruiter";
 
@@ -65,6 +73,12 @@ export default function Home() {
     });
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem(STORAGE_KEY);
+    setUser(null);
+    router.replace("/login");
+  };
+
   const isRecruiter = useMemo(() => user?.role === "recruiter", [user]);
 
   if (!ready || !user) {
@@ -91,9 +105,31 @@ export default function Home() {
         </div>
         <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="rounded-full border border-[#7F56FF]/25 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-[0_12px_30px_-20px_rgba(127,86,255,0.9)]">
-              {user.name}
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  className="rounded-full border border-[#7F56FF]/25 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-[0_12px_30px_-20px_rgba(127,86,255,0.9)] hover:border-[#7F56FF]/40 hover:bg-[#7F56FF10]"
+                  variant="ghost"
+                >
+                  {user.name}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel className="text-xs uppercase text-muted-foreground">
+                  Signed in as
+                </DropdownMenuLabel>
+                <DropdownMenuItem className="text-sm text-foreground">
+                  {user.email ?? "zeil-member@example.com"}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  className="cursor-pointer text-sm text-destructive focus:text-destructive"
+                  onSelect={handleLogout}
+                >
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <ThemeToggle />
           </div>
           <div className="flex rounded-full border border-border/70 bg-card p-1 text-xs font-medium">
