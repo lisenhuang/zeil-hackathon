@@ -33,6 +33,7 @@ pnpm build  # next build --turbopack
 - 🔁 Role-aware workspace with instant switching between candidate and recruiter dashboards.
 - 📋 Job discovery, transcript verification, application flows, and applicant review powered by shadcn/ui components.
 - 🎥 Built-in video recorder, 30-minute critical thinking assessment, and AI-driven role description generator.
+- 🧠 AI-seeded critical thinking test questions so every session evaluates judgment with fresh scenarios.
 - 🌗 Light/dark theme toggle plus responsive layouts optimized for desktop, tablet, and mobile.
 - 🔔 Mock notifications, session-aware login, and dropdown profile actions.
 - ⚙️ CI/CD pipeline auto-builds on Vercel so every merge is instantly demoable.
