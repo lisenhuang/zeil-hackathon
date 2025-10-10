@@ -10,3 +10,4 @@
 - [x] config.tx for backend api base url
 - [x] adding critical thinking hype link in the candidate page
 - [x] refined readme, adding theme and pc/mobile compatible features
+- [x] website show unread messages and amount

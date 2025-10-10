@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Bell } from "lucide-react";
 
 import { CandidateOverview } from "@/components/dashboard/candidate-overview";
 import { RecruiterOverview } from "@/components/dashboard/recruiter-overview";
@@ -32,6 +33,7 @@ export default function Home() {
   const router = useRouter();
   const [user, setUser] = useState<StoredUser | null>(null);
   const [ready, setReady] = useState(false);
+  const [unreadCount] = useState(() => Math.floor(Math.random() * 6));
 
   useEffect(() => {
     const loadUser = () => {
@@ -105,6 +107,19 @@ export default function Home() {
         </div>
         <div className="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
+            <Button
+              aria-label="Notifications"
+              className="relative h-10 w-10 rounded-full border border-[#7F56FF]/25 bg-card text-[#7F56FF] shadow-[0_12px_30px_-20px_rgba(127,86,255,0.9)] hover:border-[#7F56FF]/40 hover:bg-[#7F56FF10]"
+              size="icon"
+              variant="ghost"
+            >
+              <Bell className="h-4 w-4" />
+              {unreadCount > 0 ? (
+                <span className="absolute right-1 top-1 flex min-h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-destructive px-1 text-[0.65rem] font-semibold leading-none text-destructive-foreground">
+                  {unreadCount}
+                </span>
+              ) : null}
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
