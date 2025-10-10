@@ -1,8 +1,10 @@
-# 🚀 Zeil Hackathon Frontend
+# 🚀 Zeil Hackathon Frontend (Group 6)
 
-👩‍💻 Authors: Lisen Huang (Eason), Leo Chu
+👩‍💻 Authors: 
+- Frontend: Lisen Huang (Eason)
+- Backend: Leo Chu (https://github.com/lechu9122/ZeilHackathon)
 
-Automatically deployed to <https://zeil-hackathon.vercel.app>. This Next.js application powers the Zeil Hackathon recruitment experience, showcasing candidate and recruiter flows while we iterate on product ideas in real time.
+Frontend is automatically deployed to <https://zeil-hackathon.vercel.app>. This Next.js application powers the Zeil Hackathon recruitment experience, showcasing candidate and recruiter flows while we iterate on product ideas in real time.
 
 ## ✨ Features
 - 🔁 Role-aware workspace with instant switching between candidate and recruiter dashboards.
