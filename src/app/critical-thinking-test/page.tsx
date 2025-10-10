@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { LogoHomeLink } from "@/components/logo-home-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,9 +113,12 @@ export default function CriticalThinkingTestPage() {
       />
 
       <header className="flex items-center justify-between px-6 py-6 md:px-12">
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Zeil Hackathon</p>
-          <h1 className="mt-1 text-2xl font-semibold">Critical Thinking Test</h1>
+        <div className="flex items-center gap-3">
+          <LogoHomeLink />
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Zeil Hackathon</p>
+            <h1 className="mt-1 text-2xl font-semibold">Critical Thinking Test</h1>
+          </div>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex h-12 min-w-[104px] items-center justify-center rounded-full border border-[#7F56FF]/20 bg-card px-5 text-lg font-semibold shadow-[0_12px_30px_-20px_rgba(127,86,255,0.9)]">

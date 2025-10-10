@@ -1,10 +1,10 @@
 "use client";
 
 import { FormEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { LogoHomeLink } from "@/components/logo-home-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -90,15 +90,7 @@ export default function LoginPage() {
       />
       <header className="flex items-center justify-between px-6 py-5 md:px-10">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F56FF] shadow-lg shadow-[#7F56FF]/40">
-            <Image
-              alt="Zeil logo"
-              className="rounded-lg"
-              height={36}
-              src="/zeil-logo.svg"
-              width={36}
-            />
-          </div>
+          <LogoHomeLink className="h-11 w-11" />
           <div>
             <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">
               Zeil Hackathon

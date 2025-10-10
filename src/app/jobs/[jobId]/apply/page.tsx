@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FormEvent, useRef, useState } from "react";
 
+import { LogoHomeLink } from "@/components/logo-home-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -57,9 +58,12 @@ export default function JobApplyPage() {
       />
 
       <header className="flex items-center justify-between px-6 py-6 md:px-12">
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Zeil Application</p>
-          <h1 className="mt-1 text-2xl font-semibold">Apply to {params.jobId}</h1>
+        <div className="flex items-center gap-3">
+          <LogoHomeLink />
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Zeil Application</p>
+            <h1 className="mt-1 text-2xl font-semibold">Apply to {params.jobId}</h1>
+          </div>
         </div>
         <ThemeToggle />
       </header>
