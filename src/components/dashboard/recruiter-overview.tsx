@@ -64,7 +64,7 @@ export function RecruiterOverview() {
             </p>
           </div>
           <div className="space-y-3">
-            <p className="text-sm font-medium text-foreground">Latest applicants</p>
+            <p className="text-sm font-medium text-foreground">Latest hire-ready applicants</p>
             <div className="space-y-3">
               {APPLICANTS.map((applicant) => (
                 <Link
