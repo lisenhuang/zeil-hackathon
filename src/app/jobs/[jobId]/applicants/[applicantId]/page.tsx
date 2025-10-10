@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { FormEvent, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -62,9 +62,7 @@ export default function ApplicantDetailPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>, action: DecisionType) => {
-    event.preventDefault();
-
+  const handleDecision = (action: DecisionType) => {
     if (!reason.trim()) {
       setError("Please provide a rationale before proceeding.");
       setMessage(null);
@@ -177,7 +175,7 @@ export default function ApplicantDetailPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="space-y-4">
+              <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="decision-reason">Rationale</Label>
                   <Textarea
@@ -191,19 +189,21 @@ export default function ApplicantDetailPage() {
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Button
                     className="flex-1 bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]"
-                    onClick={(event) => handleSubmit(event, "invite")}
+                    onClick={() => handleDecision("invite")}
+                    type="button"
                   >
                     Send interview invite
                   </Button>
                   <Button
                     className="flex-1"
-                    onClick={(event) => handleSubmit(event, "ignore")}
+                    onClick={() => handleDecision("ignore")}
+                    type="button"
                     variant="outline"
                   >
                     Archive application
                   </Button>
                 </div>
-              </form>
+              </div>
               {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
               {message ? (
                 <p className="mt-3 text-sm text-[#7F56FF]">
