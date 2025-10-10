@@ -1,16 +1,17 @@
-# Zeil Hackathon Frontend
+# 🚀 Zeil Hackathon Frontend
 
-Authors: Lisen Huang (Eason), Leo Chu
+👩‍💻 Authors: Lisen Huang (Eason), Leo Chu
 
 Automatically deployed to <https://zeil-hackathon.vercel.app>. This Next.js application powers the Zeil Hackathon recruitment experience, showcasing candidate and recruiter flows while we iterate on product ideas in real time.
 
-## Features
-- Role-aware workspace with instant switching between candidate and recruiter dashboards.
-- Job discovery, application flows, transcript verification, and applicant review screens powered by shadcn/ui components.
-- Built-in video recording, assessment timer, and mock data pipelines for rapid prototyping.
-- CI/CD pipeline automatically deploys every change to Vercel, keeping the demo environment always up to date.
+## ✨ Features
+- 🔁 Role-aware workspace with instant switching between candidate and recruiter dashboards.
+- 📋 Job discovery, application flows, transcript verification, and applicant review screens powered by shadcn/ui components.
+- 🎥 Built-in video recording, assessment timer, and mock data pipelines for rapid prototyping.
+- 🌗 Light/dark theme toggle plus responsive layouts optimized for desktop, tablet, and mobile breakpoints.
+- ⚙️ CI/CD pipeline automatically deploys every change to Vercel, keeping the demo environment always up to date.
 
-## Getting Started
+## 🛠️ Getting Started
 
 ### Prerequisites
 - Node.js ≥ 18.18
@@ -34,7 +35,7 @@ pnpm lint   # Run ESLint over the codebase
 pnpm build  # Create an optimized production build
 ```
 
-## Project Structure
+## 🗂️ Project Structure
 ```
 frontend/
 ├── public/                 # Static assets (logos, mock resume/video files)
@@ -54,10 +55,10 @@ frontend/
 └── tsconfig.json
 ```
 
-## Deployment
+## 🚢 Deployment
 
 Changes merged into the main branch trigger our CI/CD pipeline, which lint-builds the project and publishes the frontend automatically to Vercel. This keeps the hackathon demo environment synced with the latest iteration without manual steps.
 
-## Related Repositories
+## 🔗 Related Repositories
 
 - Backend services: <https://github.com/lechu9122/ZeilHackathon>

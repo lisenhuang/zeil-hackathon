@@ -9,4 +9,4 @@
 - [x] back to home page for every subpage
 - [x] config.tx for backend api base url
 - [x] adding critical thinking hype link in the candidate page
-- [ ] refined readme, adding theme and pc/mobile compatible features
+- [x] refined readme, adding theme and pc/mobile compatible features
