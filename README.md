@@ -29,6 +29,10 @@ pnpm dev
 ```
 Open <http://localhost:3000>. Authentication is mocked via `sessionStorage`—use any credentials on the login or register pages.
 
+Example login for demos:
+- Email: `Eason@test.com`
+- Password: `123456`
+
 ### Additional scripts
 ```bash
 pnpm lint   # eslint --max-warnings=0
