@@ -7,4 +7,4 @@
 - [x] job application page, candidate upload cv and other information for this job, also they can go to the video recording page to submit video.
 - [x] mock button for login with Google, LinkedIn, GitHub
 - [ ] back to home page for every subpage
-- [ ] config.tx for backend api base url
+- [x] config.tx for backend api base url
