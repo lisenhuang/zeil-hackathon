@@ -4,4 +4,5 @@
 - [x] Video recording page to introduce themselves
 - [ ] Recruiter page showing applicant list and requirement match percentage
 - [x] Candidate page with job list
-- [ ] job application page, candidate upload cv and other information for this job, also they can go to the video recording page to submit video.
+- [x] job application page, candidate upload cv and other information for this job, also they can go to the video recording page to submit video.
+- [ ] mock button for login with Google, LinkedIn, GitHub
