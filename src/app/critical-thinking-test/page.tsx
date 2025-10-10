@@ -158,11 +158,10 @@ export default function CriticalThinkingTestPage() {
                 >
                   {question.choices.map((choice) => (
                     <label
-                      className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
-                        responses[question.id] === choice.id
+                      className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${responses[question.id] === choice.id
                           ? "border-[#7F56FF] bg-[#7F56FF10]"
                           : "border-border/70 bg-card/80 hover:border-[#7F56FF]/60 hover:bg-[#7F56FF08]"
-                      }`}
+                        }`}
                       htmlFor={`${question.id}-${choice.id}`}
                       key={choice.id}
                     >
@@ -186,7 +185,7 @@ export default function CriticalThinkingTestPage() {
 
         <section>
           <Card className="border-[#7F56FF]/20 dark:bg-[#0F0A1F]">
-            <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between py-4">
               <div className="space-y-1">
                 <p className="text-sm font-medium text-foreground">
                   {isSubmitted
