@@ -13,6 +13,45 @@ import { Label } from "@/components/ui/label";
 
 const STORAGE_KEY = "zeil_user";
 
+const providers = [
+  {
+    id: "google",
+    label: "Google",
+    className:
+      "w-full justify-center gap-2 bg-white text-[#1F1F1F] shadow-sm hover:bg-[#F4F4F4] border border-border/60 text-sm font-medium",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12.24 10.12v3.77h5.35c-.22 1.39-1.62 4.07-5.35 4.07-3.22 0-5.86-2.67-5.86-5.97 0-3.3 2.64-5.97 5.86-5.97 1.83 0 3.06.79 3.76 1.47l2.56-2.48C17.28 3.27 14.99 2 12.24 2 7.2 2 3 6.15 3 11s4.2 9 9.24 9c5.33 0 8.88-3.75 8.88-9.03 0-.61-.06-1.07-.14-1.55H12.24Z"
+          fill="#4285F4"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    className:
+      "w-full justify-center gap-2 bg-[#0A66C2] text-white hover:bg-[#0B5CAD] text-sm font-medium",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M20.45 20.45h-3.56v-5.6c0-1.34-.48-2.26-1.69-2.26-.92 0-1.48.62-1.72 1.22-.09.22-.11.53-.11.83v5.81H9.81s.05-9.43 0-10.41h3.56v1.48c.47-.72 1.3-1.75 3.15-1.75 2.3 0 4.03 1.5 4.03 4.73v5.95ZM5.34 8.56h-.02c-1.18 0-1.94-.79-1.94-1.79 0-1.02.79-1.8 2-1.8s1.94.78 1.96 1.8c0 1-.75 1.79-2 1.79ZM7.13 20.45H3.56V10.04h3.57v10.41ZM22.22 0H1.77C.79 0 0 .75 0 1.68v20.63C0 23.25.79 24 1.77 24h20.45c.98 0 1.78-.75 1.78-1.69V1.68C24 .75 23.2 0 22.22 0Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    className:
+      "w-full justify-center gap-2 bg-[#1F1F1F] text-white hover:bg-black text-sm font-medium",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.94.58.13.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.68 5.39-5.24 5.67.41.35.77 1.05.77 2.12 0 1.54-.01 2.78-.01 3.15 0 .3.21.68.8.56C20.22 21.39 23.5 17.09 23.5 12 23.5 5.65 18.35.5 12 .5Z" />
+      </svg>
+    ),
+  },
+];
+
 export default function LoginPage() {
   const router = useRouter();
 
@@ -144,6 +183,25 @@ export default function LoginPage() {
                 Sign in
               </Button>
             </form>
+            <div className="my-6 flex items-center gap-3">
+              <span className="h-px flex-1 bg-border" />
+              <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                or continue with
+              </span>
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <div className="grid gap-3">
+              {providers.map((provider) => (
+                <Button
+                  className={provider.className}
+                  key={provider.id}
+                  type="button"
+                >
+                  {provider.icon}
+                  Login with {provider.label}
+                </Button>
+              ))}
+            </div>
             <p className="mt-6 text-sm text-muted-foreground">
               New to this Zeil Hackathon build?{" "}
               <Link

@@ -2,7 +2,8 @@
 - [x] Quizzes pages (requires backend API)
 - [x] School checking page with yes / no button
 - [x] Video recording page to introduce themselves
-- [ ] Recruiter page showing applicant list and requirement match percentage
+- [x] Recruiter page showing applicant list and requirement match percentage
 - [x] Candidate page with job list
 - [x] job application page, candidate upload cv and other information for this job, also they can go to the video recording page to submit video.
-- [ ] mock button for login with Google, LinkedIn, GitHub
+- [x] mock button for login with Google, LinkedIn, GitHub
+- [ ] back to home page for every subpage
