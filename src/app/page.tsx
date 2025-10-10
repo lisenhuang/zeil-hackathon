@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bell } from "lucide-react";
 
@@ -34,6 +34,7 @@ export default function Home() {
   const [user, setUser] = useState<StoredUser | null>(null);
   const [ready, setReady] = useState(false);
   const [unreadCount] = useState(() => Math.floor(Math.random() * 6));
+  const uploadRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const loadUser = () => {
@@ -73,6 +74,18 @@ export default function Home() {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
       return updated;
     });
+  };
+
+  const triggerCareerUpload = () => {
+    uploadRef.current?.click();
+  };
+
+  const handleCareerUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!event.target.files?.length) return;
+    const file = event.target.files[0];
+    window.alert(
+      `Uploaded ${file.name}. Recruiters will review your profile once the integrated API is live.`
+    );
   };
 
   const handleLogout = () => {
@@ -182,9 +195,21 @@ export default function Home() {
                     : "Complete your profile signals so Zeil recruiters can accelerate interview decisions."}
                 </CardDescription>
               </div>
-              <Button className="bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]">
-                {isRecruiter ? "Post a new role" : "Update career profile"}
-              </Button>
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3">
+                <input
+                  accept=".pdf,.doc,.docx,.txt"
+                  className="hidden"
+                  onChange={handleCareerUpload}
+                  ref={uploadRef}
+                  type="file"
+                />
+                <Button
+                  className="bg-[#7F56FF] text-white hover:bg-[#6C49E4] dark:hover:bg-[#8F78FF]"
+                  onClick={() => (isRecruiter ? router.push("/jobs/new") : triggerCareerUpload())}
+                >
+                  {isRecruiter ? "Post a new role" : "Update career profile"}
+                </Button>
+              </div>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-3 text-xs uppercase text-muted-foreground">
               <span className="rounded-full border border-[#7F56FF]/30 px-3 py-1 text-xs font-semibold text-[#7F56FF]">
