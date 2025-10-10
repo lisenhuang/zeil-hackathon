@@ -11,3 +11,4 @@
 - [x] adding critical thinking hype link in the candidate page
 - [x] refined readme, adding theme and pc/mobile compatible features
 - [x] website show unread messages and amount
+- [ ] video and video preview image put in the public folder, use vercel link in the readme file
