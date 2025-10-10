@@ -6,6 +6,9 @@
 
 Automatically deployed to **Vercel** at <https://zeil-hackathon.vercel.app>. This repository contains the Next.js prototype that demonstrates the Zeil hiring experience for both recruiters and candidates during the hackathon.
 
+🎥 Introducation Video: https://zeil-hackathon.vercel.app/video.mp4
+[![Zeil video preview](https://zeil-hackathon.vercel.app/video-preview.jpg)](https://zeil-hackathon.vercel.app/video.mp4)
+
 ## ⚡ Quick Start
 
 ### Prerequisites
